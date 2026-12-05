@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="my"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Mountain Bank · Smart Reception</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#004227;--deep:#002e1b;--l:#02fe74;--m:#04db6b;--y:#e0ec06;--ink:#10241a;--mut:#5d7468;--ivory:#f2f8f1;--card:#fff;--line:#d8e6dc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:radial-gradient(900px circle at 80% -10%,#0a6b43,transparent 60%),var(--deep);color:var(--ink);font:400 16px/1.9 "Noto Sans Myanmar","Myanmar Text",sans-serif;min-height:100vh}
+.en{font-family:"Space Grotesk","Noto Sans Myanmar",sans-serif}
+.top{max-width:980px;margin:0 auto;padding:10px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.top svg{height:34px;width:auto}
+.tabs{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.tabs button{font:600 14px/2 "Noto Sans Myanmar";border:2px solid #ffffff55;background:#ffffff14;color:#fff;border-radius:99px;padding:0 16px;cursor:pointer}
+.tabs button.on{background:var(--l);border-color:var(--l);color:#06321f}
+.view{display:none}.view.on{display:block}
+/* phone */
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:30px;max-width:980px;margin:6px auto 40px;padding:0 14px;align-items:start}
+.side{color:#d7efe2}
+.side h2{font:700 28px/1.4 "Space Grotesk","Noto Sans Myanmar";margin:6px 0;color:#fff}
+.side .st{display:flex;gap:12px;align-items:flex-start;margin:10px 0;opacity:.45;transition:.3s}
+.side .st.on{opacity:1}.side .st b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--y);color:#243300;display:grid;place-items:center;font:700 14px/1 "Space Grotesk"}
+.phone{width:390px;max-width:100%;height:780px;background:#000;border-radius:46px;padding:10px;box-shadow:0 30px 60px #0009,0 0 0 2px #2b5d46;position:relative;margin:0 auto}
+.screen{position:relative;height:100%;border-radius:36px;overflow:hidden;background:var(--ivory);display:flex;flex-direction:column}
+.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:110px;height:24px;background:#000;border-radius:99px;z-index:5}
+.sb{height:44px;flex:none;background:var(--bg);color:#fff;font:600 12px/44px "Space Grotesk";padding:0 24px;display:flex;justify-content:space-between}
+.hd{flex:none;background:var(--bg);color:#fff;padding:0 18px 14px;position:relative;overflow:hidden}
+.hd svg.lg{height:30px;width:auto;display:block}
+.ridge{display:block;width:100%;height:46px;margin-top:6px}
+.body{flex:1;overflow:auto;padding:14px 16px 20px}
+.pg{display:none;animation:up .4s}.pg.on{display:block}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+h3{margin:4px 0 2px;font:800 20px/1.6 "Noto Sans Myanmar"}
+p{margin:4px 0}.mut{color:var(--mut);font-size:13px;line-height:1.7}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:6px 16px;font:700 16px/1.8 "Noto Sans Myanmar";background:var(--bg);color:#fff;cursor:pointer;margin:8px 0;text-align:center;text-decoration:none;transition:.2s}
+.btn:hover{transform:translateY(-2px)}.btn.g{background:var(--l);color:#06321f}.btn.o{background:#fff;color:var(--bg);border:2px solid var(--bg)}
+.card{background:#fff;border:2px solid var(--line);border-radius:18px;padding:8px 14px;margin:9px 0;display:flex;gap:12px;align-items:center;cursor:pointer;transition:.25s;width:100%;text-align:left;font:inherit;color:inherit}
+.card:hover{border-color:var(--m);transform:translateX(5px);box-shadow:0 10px 20px -14px var(--m)}
+.card i{flex:none;font-style:normal;font-size:28px;width:52px;height:52px;border-radius:16px;background:var(--bg);display:grid;place-items:center}
+.card b{display:block;line-height:1.5}.card small{color:var(--mut);line-height:1.5;display:block}
+.chk{display:flex;gap:10px;align-items:flex-start;background:#fff;border:2px solid var(--line);border-radius:14px;padding:4px 12px;margin:7px 0;cursor:pointer;line-height:1.6;user-select:none}
+.chk::before{content:"";flex:none;width:22px;height:22px;border-radius:7px;border:2.5px solid var(--m);margin-top:6px}
+.chk.d{background:#e8faee;border-color:var(--m)}.chk.d::before{background:var(--m);content:"✓";color:#fff;text-align:center;line-height:17px;font-size:14px}
+.seg{display:flex;background:#e2eee6;border-radius:14px;padding:4px;margin:8px 0}
+.seg button{flex:1;border:0;background:none;border-radius:11px;font:700 14px/2 "Noto Sans Myanmar";cursor:pointer;color:var(--mut)}
+.seg button.on{background:var(--bg);color:#fff}
+.note{background:#fbfbe2;border-left:5px solid var(--y);border-radius:0 12px 12px 0;padding:4px 12px;margin:8px 0;font-size:14px;line-height:1.7}
+.tk{background:linear-gradient(135deg,var(--bg),#006b40);color:#fff;border-radius:22px;padding:12px 18px;text-align:center;margin:10px 0;position:relative;overflow:hidden}
+.tk b{display:block;font:700 44px/1.2 "Space Grotesk";color:var(--l);letter-spacing:.04em}
+.tk::before,.tk::after{content:"";position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:var(--ivory)}
+.tk::before{left:-11px}.tk::after{right:-11px}
+.wifi{height:120px;display:grid;place-items:center;text-align:center}
+.pulse{width:70px;height:70px;border-radius:50%;background:var(--m);display:grid;place-items:center;font-size:30px;animation:pl 1.4s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 #04db6b88}100%{box-shadow:0 0 0 30px #04db6b00}}
+.bar{height:8px;background:#d9e8de;border-radius:9px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--m),var(--y));transition:width 1.6s}
+.sum{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.sum span{background:#e2f5e9;border-radius:99px;padding:0 12px;font-size:13px;line-height:2;font-weight:600}
+.back{border:0;background:none;color:var(--mut);font:600 14px "Noto Sans Myanmar";cursor:pointer;padding:0;margin-bottom:4px}
+/* playbook */
+.wrap{max-width:980px;margin:6px auto 50px;padding:0 14px;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.pc{background:#fff;color:var(--ink);border-radius:20px;padding:8px 16px 12px;border-top:6px solid var(--m);transition:.25s}
+.pc:hover{transform:translateY(-5px)}.pc h4{margin:2px 0;font-size:17px;line-height:1.6}.pc small{display:inline-block;background:var(--bg);color:var(--l);border-radius:99px;padding:0 10px;font:700 11px/1.9 "Space Grotesk";letter-spacing:.06em}
+.pc code{display:block;background:#eef6f0;border-radius:8px;padding:0 8px;font:12px/1.7 ui-monospace,monospace;color:#0b5a37;word-break:break-all;margin-top:4px}
+table{width:100%;border-collapse:collapse;background:#fff;color:var(--ink);border-radius:16px;overflow:hidden;font-size:15px;line-height:1.7}
+th{background:var(--l);color:#06321f;text-align:left;padding:6px 12px}td{padding:6px 12px;border-top:1px solid var(--line);vertical-align:top}td:first-child{font-weight:800;background:#f2f8f1}
+.tw{overflow-x:auto;border-radius:16px}
+.wrap h2{font:700 24px/1.5 "Space Grotesk","Noto Sans Myanmar";margin:18px 0 8px}
+@media(max-width:860px){.stage{grid-template-columns:1fr}.side{display:none}.phone{height:calc(100vh - 80px);min-height:620px;border-radius:30px;padding:6px}.screen{border-radius:26px}.notch{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="top">
+<svg viewBox="0 0 476 255" id="lg0" aria-label="The Mountain Bank"></svg>
+<div class="tabs" id="tabs"><button class="on" data-v="v1">📱 Customer Portal</button><button data-v="v2">🧭 Touchpoint များ</button><button data-v="v3">🛠 အခက်အခဲ → ဖြေရှင်းချက်</button></div>
+</div>
+
+<section class="view on" id="v1"><div class="stage">
+<div class="side"><span class="en" style="font-size:12px;letter-spacing:.2em;color:var(--y)">SMART RECEPTION · ZERO-ASK</span>
+<h2>ဖောက်သည် မမေးမီ<br>ဖုန်းက အရင်ဖြေပေးသည်</h2>
+<p>Touchpoint တစ်ခု (Wi-Fi QR) မှ အချက်အလက်နှင့် လုပ်ဆောင်ချက်ကို ချက်ချင်းရစေသည့် ဧည့်ကြို User Flow။ ဘေးဖုန်းထဲတွင် တကယ်နှိပ်၍ စမ်းကြည့်ပါ။</p>
+<div id="stl"><div class="st on"><b>1</b><div>Wi-Fi ချိတ်ဆက် → Portal အလိုအလျောက်ပွင့်</div></div><div class="st"><b>2</b><div>လာရောက်သည့် ရည်ရွယ်ချက် ရွေးချယ်</div></div><div class="st"><b>3</b><div>ကိုယ်တိုင် ပြီးမြောက်စေ (Self-Guided)</div></div><div class="st"><b>4</b><div>အတည်ပြု → နောက်တစ်ဆင့်သို့ လွှဲပေး</div></div></div>
+<p class="mut" style="color:#a9cdb8">⚙ Link များကို ဖိုင်အပေါ်ပိုင်း CONFIG တွင် ဘဏ်၏ တရားဝင် Link ဖြင့် အစားထိုးပါ။</p></div>
+<div class="phone"><div class="notch"></div><div class="screen">
+<div class="sb"><span>9:41</span><span>●●● 5G</span></div>
+<div class="hd"><svg class="lg" viewBox="0 0 476 255" id="lg1"></svg>
+<svg class="ridge" viewBox="0 0 360 46" preserveAspectRatio="none"><path d="M0 46 L40 24 L78 40 L130 8 L176 34 L226 14 L270 36 L318 10 L360 30 L360 46Z" fill="#0a5a3a"/><path d="M0 46 L60 34 L110 42 L170 28 L240 40 L300 26 L360 38 L360 46Z" fill="#06623d" opacity=".7"/><g id="dotg"><circle id="dot" cx="14" cy="38" r="6" fill="#e0ec06"/></g></svg></div>
+<div class="body" id="body">
+
+<div class="pg on" id="p0"><h3>ကြိုဆိုပါသည် 👋</h3><p class="mut">The Mountain Bank မှ ကြိုဆိုပါသည်။ Wi-Fi QR ကို Camera ဖြင့် စကန်ဖတ်ပါ။</p>
+<div class="card" id="scan" role="button" tabindex="0"><i>📷</i><div><b>Wi-Fi QR ကို စကန်ဖတ်ရန်</b><small>(စမ်းသပ်ရန် နှိပ်ပါ)</small></div></div>
+<div class="wifi" id="wf" style="display:none"><div><div class="pulse">📶</div><p><b>Guest Wi-Fi သို့ ချိတ်ဆက်နေသည်…</b></p></div></div><div class="bar" id="wb" style="display:none"><i id="wbi"></i></div>
+<div id="fb" style="display:none"><div class="note">✅ ချိတ်ဆက်ပြီး။ Portal အလိုအလျောက် မပွင့်ပါက အောက်ကခလုတ်ကို နှိပ်ပါ။</div><button class="btn g" data-go="p1">ဆက်သွားရန် (Continue to Bank Portal) →</button></div></div>
+
+<div class="pg" id="p1"><h3>ဘာကိစ္စနဲ့ လာတာလဲ?</h3><p class="mut">ဧည့်ကြိုကို မမေးဘဲ ကိုယ်တိုင်ရွေးပါ။</p>
+<button class="card" data-pick="app"><i>📲</i><div><b>Mobile Banking App ဖွင့်ရန် / Download</b><small>Email ဖြင့် စတင်ရန် အဆင့်လိုက်</small></div></button>
+<button class="card" data-pick="ctr"><i>🏦</i><div><b>ငွေသွင်း / ငွေထုတ် / ငွေလွှဲ / အခြားဝန်ဆောင်မှု</b><small>လိုအပ်စာရွက်စာတမ်း ကြိုစစ်</small></div></button>
+<button class="card" data-pick="tg"><i>📣</i><div><b>Telegram Channel · နှုန်းထား · သတိပေးချက်</b><small>တရားဝင်သတင်းကို ဖုန်းထဲတိုက်ရိုက်</small></div></button></div>
+
+<div class="pg" id="app"><button class="back" data-go="p1">← နောက်သို့</button><h3>Mobile Banking App</h3>
+<p><b>၁။ မိမိကိုယ်ပိုင် Email ရှိပါသလား?</b></p>
+<div class="seg" id="em"><button data-e="y">ရှိပါတယ်</button><button data-e="n">မရှိသေးပါ</button></div>
+<div id="emn" style="display:none"><div class="note">Email မရှိလျှင် App ဖွင့်၍မရပါ။ အသစ်အရင်လျှောက်ပါ။</div><a class="btn o" id="mk" target="_blank" rel="noopener">✉ Email အသစ်လျှောက်ရန်</a><button class="btn" data-assist="Email အသစ်ဖွင့်ရန် အကူအညီ">🙋 Digital Assist တောင်းခံရန်</button></div>
+<div id="emy" style="display:none">
+<p><b>၂။ ဖုန်းအမျိုးအစား</b> <span class="mut">(အလိုအလျောက်သိရှိ)</span></p><div class="seg" id="os"><button data-o="a">🤖 Android</button><button data-o="i">🍎 iOS</button></div>
+<a class="btn g" id="dl" target="_blank" rel="noopener">⬇ Verified Download — တရားဝင် App Link</a><p class="mut" style="margin-top:-2px">Chrome တွင် ရှာဖွေစရာမလို — ဤခလုတ်မှသာ Download လုပ်ပါ။</p>
+<p><b>၃။ Email Readiness Check</b></p>
+<div class="chk">Email Login ဝင်နိုင်ပါသည် (ဖွင့်ထားပြီး)</div><div class="chk">Email Password ကို သိပါသည်</div><div class="chk">အတည်ပြုစာမရပါက <b>Spam / Junk / Promotions</b> Folder ကို စစ်မည်</div>
+<button class="btn" data-assist="Mobile Banking App ဖွင့်ရန် အခက်အခဲ">🙋 အဆင်မပြေလား? Digital Assist တောင်းခံရန်</button><button class="btn g" data-done="app">အားလုံးအဆင်သင့် ✓</button></div></div>
+
+<div class="pg" id="ctr"><button class="back" data-go="p1">← နောက်သို့</button><h3>ဘယ်ဝန်ဆောင်မှု ယူမလဲ?</h3>
+<div class="seg" style="flex-wrap:wrap" id="sv"><button data-s="ငွေလွှဲ">💸 ငွေလွှဲ</button><button data-s="ငွေသွင်း">📥 ငွေသွင်း</button><button data-s="ငွေထုတ်">📤 ငွေထုတ်</button><button data-s="အကောင့်သစ်">🆕 အကောင့်သစ်</button><button data-s="အခြား">➕ အခြား</button></div>
+<div id="rq" style="display:none"><p><b>ကြိုတင်ပြင်ဆင်ရန် (Requirements Checklist)</b></p>
+<div class="chk">မှတ်ပုံတင် (NRC) မူရင်း</div><div class="chk">မိမိ၏ ဖုန်းနံပါတ်</div><div class="chk" id="rx">ဝန်ဆောင်မှုနှင့်ဆိုင်သော အချက်အလက်</div>
+<div class="note">ဘဏ်၏ တရားဝင်ပြဋ္ဌာန်းချက်အတိုင်း စာရင်းကို Branch မှ ပြင်ဆင်သတ်မှတ်ပါ။</div><button class="btn g" data-done="ctr">ကောင်တာသို့ သွားရန် အဆင်သင့် ✓</button></div></div>
+
+<div class="pg" id="tg"><button class="back" data-go="p1">← နောက်သို့</button><h3>Official Telegram Channel</h3>
+<a class="btn g" id="tgl" target="_blank" rel="noopener">✈ Join Official Telegram Channel</a>
+<div class="card" style="cursor:default"><i>💱</i><div><b>ငွေလဲနှုန်း</b><small>နေ့စဉ် Update ကို Channel တွင် ကြည့်ပါ</small></div></div>
+<div class="card" style="cursor:default"><i>🆕</i><div><b>ဝန်ဆောင်မှုအသစ်</b><small>Promotion / Service Announcement</small></div></div>
+<div class="card" style="cursor:default;border-color:#e8a317"><i style="background:#e8a317">⚠️</i><div><b>Scam Alert</b><small>လိမ်လည်မှု သတိပေးချက်</small></div></div>
+<button class="btn" data-done="tg">Join ပြီး / ကြည့်ပြီး ✓</button></div>
+
+<div class="pg" id="fin"><div style="text-align:center"><div style="font-size:54px">✅</div><h3 id="ft">အဆင်သင့် ဖြစ်ပါပြီ (Ready)</h3><p id="fs" class="mut"></p></div>
+<div class="tk"><small class="en" style="letter-spacing:.2em;color:#bfe6cf">YOUR TICKET</small><b id="tn">A-000</b><small id="tz" style="color:#fff"></small></div>
+<div class="sum" id="sm"></div>
+<div class="note">ဧည့်ကြိုဝန်ထမ်းက Wi-Fi၊ App Link၊ Telegram နှင့် အခြေခံ Requirement များကို ထပ်မရှင်းတော့ပါ — ထူးခြား/ခက်ခဲသည့် ကိစ္စကိုသာ ကူညီမည်။</div>
+<button class="btn o" data-go="p0" id="rs">↺ အစမှ ပြန်စမ်းရန်</button></div>
+
+</div></div></div></div></section>
+
+<section class="view" id="v2"><div class="wrap"><h2>🧭 Branch Operations တွင် QR/Touchpoint အသုံးပြုနိုင်သည့် နေရာများ</h2>
+<p style="color:#cfe9da">အဓိကအကြံ — QR တစ်ခုချင်းကို "ဘာကိစ္စအတွက်" ခွဲပြီး ဖောက်သည်စတင်ရောက်သည့် နေရာနှင့် အနီးဆုံးမှာ ချထားပါ။ (Payload များမှာ ဥပမာ — ဘဏ်၏ အမှန် Link/SSID ဖြင့် အစားထိုးပါ)</p>
+<div class="grid" id="pbg"></div></div></section>
+
+<section class="view" id="v3"><div class="wrap"><h2>🛠 လက်ရှိ အခက်အခဲများ → ဖြေရှင်းနည်း</h2>
+<div class="tw"><table><thead><tr><th>အခက်အခဲ</th><th>အကြံပြုဖြေရှင်းချက်</th></tr></thead><tbody id="fx"></tbody></table></div>
+<h2>🔒 လုံခြုံရေး စည်းမျဉ်း ၅ ချက်</h2><div class="grid" id="sec"></div></div></section>
+
+<script>
+var CONFIG={site:'https://www.themountainbank.com',android:'https://www.themountainbank.com',ios:'https://www.themountainbank.com',telegram:'https://t.me/',mail:'https://accounts.google.com/signup'}; /* ← တရားဝင် Link များဖြင့် အစားထိုးပါ */
+(function(){
+var $=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))},E=function(i){return document.getElementById(i)};
+var ICON='<g><path d="M228 345H324.5L217 459H120Z" fill="#02fe74" transform="translate(-116.5 -345)"/><path d="M324.5 345L422 510L395 600L266 406Z" fill="#04db6b" transform="translate(-116.5 -345)"/></g>';
+function logo(id,txt){var s='<g transform="translate(0 0)">';[1,0].forEach(function(k){var dx=170.5*k;s+='<path transform="translate('+(dx-116.5)+' -345)" d="M228 345H324.5L217 459H120Z" fill="#02fe74" '+(k?'':'')+'/><path transform="translate('+(dx-116.5)+' -345)" d="M324.5 345L422 510L395 600L266 406Z" fill="#04db6b"/>'});
+s+='<circle cx="'+(170.1-116.5)+'" cy="'+(535.7-345)+'" r="53.6" fill="#e0ec06"/></g>';return s}
+E('lg0').innerHTML=logo();E('lg1').innerHTML=logo();E('lg1').setAttribute('viewBox','0 0 476 255');
+if(E('lg0').parentNode){E('lg0').style.height='34px'}
+/* tabs */
+$('#tabs button').forEach(function(b){b.onclick=function(){$('#tabs button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');$('.view').forEach(function(v){v.classList.remove('on')});E(b.dataset.v).classList.add('on')}});
+/* flow */
+var S={purpose:null,done:[],svc:null,assist:null},step=0;
+function go(id){$('.pg').forEach(function(p){p.classList.remove('on')});E(id).classList.add('on');E('body').scrollTop=0;
+var n={p0:0,p1:1,app:2,ctr:2,tg:2,fin:3}[id];step=n;$('.st').forEach(function(s,i){s.classList.toggle('on',i===n)});E('dot').setAttribute('cx',14+n*110)}
+document.addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g){if(g.dataset.go==='p0')S={purpose:null,done:[],svc:null,assist:null},reset();go(g.dataset.go)}
+var p=e.target.closest('[data-pick]');if(p){S.purpose=p.dataset.pick;go(p.dataset.pick)}
+var d=e.target.closest('[data-done]');if(d)finish(d.dataset.done);
+var a=e.target.closest('[data-assist]');if(a){S.assist=a.dataset.assist;finish('assist')}
+var c=e.target.closest('.chk');if(c)c.classList.toggle('d')});
+function reset(){E('scan').style.display='';E('wf').style.display=E('wb').style.display=E('fb').style.display='none';E('wbi').style.width='0';E('emn').style.display=E('emy').style.display=E('rq').style.display='none';$('.chk').forEach(function(c){c.classList.remove('d')});$('.seg button').forEach(function(b){b.classList.remove('on')})}
+var sc=E('scan');function startScan(){sc.style.display='none';E('wf').style.display=E('wb').style.display='';setTimeout(function(){E('wbi').style.width='100%'},60);
+setTimeout(function(){E('wf').style.display='none';E('wb').style.display='none';go('p1');setTimeout(function(){},0)},2000);
+setTimeout(function(){if(E('p0').classList.contains('on')){E('fb').style.display=''}},2300)}
+sc.onclick=startScan;sc.onkeydown=function(e){if(e.key==='Enter')startScan()};
+/* app flow */
+var OS=/iPhone|iPad|iPod/i.test(navigator.userAgent)?'i':'a';
+function setOS(o){OS=o;$('#os button').forEach(function(b){b.classList.toggle('on',b.dataset.o===o)});E('dl').href=o==='i'?CONFIG.ios:CONFIG.android}
+$('#os button').forEach(function(b){b.onclick=function(){setOS(b.dataset.o)}});setOS(OS);E('mk').href=CONFIG.mail;E('tgl').href=CONFIG.telegram;
+$('#em button').forEach(function(b){b.onclick=function(){$('#em button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');E('emn').style.display=b.dataset.e==='n'?'':'none';E('emy').style.display=b.dataset.e==='y'?'':'none'}});
+var RX={'ငွေလွှဲ':'လွှဲမည့် လက်ခံသူ၏ အကောင့်အချက်အလက်','ငွေသွင်း':'ငွေသွင်းမည့် အကောင့်အချက်အလက်','ငွေထုတ်':'ထုတ်ယူမည့် အကောင့်/ကတ်အချက်အလက်','အကောင့်သစ်':'အကောင့်သစ်ဖွင့်ရန် လိုအပ်သည့် အချက်အလက်','အခြား':'ဝန်ဆောင်မှုနှင့်ဆိုင်သော အချက်အလက်'};
+$('#sv button').forEach(function(b){b.onclick=function(){$('#sv button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');S.svc=b.dataset.s;E('rx').textContent=RX[S.svc]+' ('+S.svc+')';E('rq').style.display=''}});
+/* finish */
+var Q=20;
+function finish(kind){var t=E('ft'),s=E('fs'),z=E('tz'),sm=[];Q++;E('tn').textContent=(kind==='assist'?'D-':'A-')+('00'+Q).slice(-3);
+if(kind==='assist'){t.textContent='Digital Assist တောင်းခံပြီးပါပြီ';s.textContent='Assist Zone သို့ ကြွပါ — အကူအညီဝန်ထမ်းက သင့်ကိုစောင့်နေပါသည်။';z.textContent='📍 Assist Zone';sm=['🙋 '+S.assist]}
+else if(kind==='ctr'){t.textContent='အဆင်သင့် ဖြစ်ပါပြီ (Ready)';s.textContent='သက်ဆိုင်ရာ ကောင်တာသို့ ကြွပါ။';z.textContent='📍 Counter / တန်းစီအဆင့်';sm=['🏦 '+(S.svc||'ကောင်တာဝန်ဆောင်မှု'),'📄 ကြိုတင်ဖတ်ပြီး']}
+else if(kind==='app'){t.textContent='App စတင်ရန် အဆင်သင့် ✓';s.textContent='Email နှင့် Download အဆင်သင့်ဖြစ်ပါပြီ။ App ကို ဖွင့်၍ ဆက်လုပ်ပါ။';z.textContent='📍 လိုအပ်ပါက Assist Zone';sm=['📲 App Download','✉ Email စစ်ပြီး']}
+else{t.textContent='Channel ချိတ်ဆက်ပြီး ✓';s.textContent='ငွေလဲနှုန်း၊ ဝန်ဆောင်မှုအသစ်နှင့် Scam Alert ကို Telegram တွင် ကြည့်ပါ။';z.textContent='📍 လိုအပ်ပါက ဧည့်ကြို';sm=['✈ Telegram']}
+E('sm').innerHTML=sm.map(function(x){return '<span>'+x+'</span>'}).join('');go('fin')}
+/* playbook data */
+var PB=[['🚪','ဘဏ်ဝင်ပေါက် / မှန်ကပ်စာ','WIFI','Guest Wi-Fi QR → Portal ကိုဖွင့်။ ဘေးတွင် SSID နှင့် Password စာလုံးလည်းရေးထားပါ။','WIFI:T:WPA;S:TMB-Guest;P:••••;;'],
+['🪑','စောင့်ဆိုင်းနေရာ ထိုင်ခုံနောက်ကျောက်','WAITING','စောင့်နေစဉ် App Download / Email ပြင်ဆင်ခြင်း / Telegram — အချိန်ကို အသုံးချ။','Portal Link ?src=waiting'],
+['🎫','တန်းစီလက်မှတ် (Queue Ticket)','TICKET','Ticket အောက်ခြေ QR → Requirements Checklist (ကောင်တာမရောက်မီ ကြိုစစ်)။','Portal ?src=ticket&svc=transfer'],
+['🪟','ကောင်တာမှန် (ဝန်ဆောင်မှုတစ်ခုလျှင် QR တစ်ခု)','COUNTER','ငွေလွှဲ/ငွေသွင်း/အကောင့်သစ် စသဖြင့် Service အလိုက် Checklist စာမျက်နှာ။','Portal ?svc=open-account'],
+['🙋','Digital Assist Point','ASSIST','Portal မှ "Assist တောင်းခံ" ကို နှိပ်သူ Ticket ကိုစာရင်းချ၊ ထူးခြားကိစ္စကိုသာ ဝန်ထမ်းက ကိုင်။','Portal ?assist=1'],
+['📲','App Download — Smart Link တစ်ခုတည်း','APP','QR တစ်ခုတည်းမှ ဖုန်း OS ကိုကြည့်ပြီး Android/iOS တရားဝင် Link သို့ အလိုအလျောက်လွှဲ။','https://…/app (OS redirect)'],
+['✈️','Telegram Channel များ မိတ်ဆက်ခြင်း','TELEGRAM','Channel အားလုံးကို Link-hub တစ်မျက်နှာတည်းတွင်စုပြီး QR တစ်ခုထား။ Scam Alert Channel ကို ကောင်တာတိုင်းတွင်ကပ်။','https://…/channels'],
+['🪪','ဝန်ထမ်းကတ် / Lanyard QR','VERIFY','ဖောက်သည်က "ဘဏ်ဝန်ထမ်းအစစ်လား" စစ်ဆေးနိုင် — လိမ်လည်မှုကာကွယ်။','https://…/verify?id=staff']];
+E('pbg').innerHTML=PB.map(function(p){return '<div class="pc"><div style="font-size:30px">'+p[0]+'</div><h4>'+p[1]+'</h4><small>'+p[2]+'</small><p style="font-size:14px;line-height:1.7">'+p[3]+'</p><code>'+p[4]+'</code></div>'}).join('');
+var FX=[['Mobile Banking App ကို Email ဖြင့်ဖွင့်ရ၊ ဖောက်သည်က Email မရှိ/Password မေ့','Portal ထဲ Email Readiness Check (ရှိ/မရှိ၊ Password၊ Spam Folder) ကို App မဖွင့်မီ ကြိုစစ်စေပြီး မရှိလျှင် Email အသစ်လျှောက်ရန် အဆင့်ပြ။'],
+['App ကို Chrome ကနေ ရှာပြီး Download လုပ်ရ (အတု App ဖြစ်နိုင်)','QR/Portal ရှိ Verified Download ခလုတ်တစ်ခုတည်းမှသာ Download — OS အလိုက် Link၊ ဘဏ်၏ တရားဝင်စာမျက်နှာမှသာ။ ဝန်ထမ်းကိုယ်တိုင် Link မပို့ရ။'],
+['Telegram Channel များစွာကို တစ်ဦးချင်း မိတ်ဆက်ပေးနေရ','Link-hub တစ်မျက်နှာ + Portal "Join Official Channel" ခလုတ်။ ဝန်ထမ်းက မရှင်းတော့။'],
+['Wi-Fi QR ပေးပြီးနောက် ဖောက်သည်က ဆက်မသိ၊ ထပ်ထပ်မေး','Wi-Fi QR ကို Captive Portal နှင့်တွဲ — ချိတ်ဆက်သည်နှင့် ရည်ရွယ်ချက်ရွေးစာမျက်နှာအလိုအလျောက်ပွင့်။'],
+['ဝန်ထမ်းက ရိုးရိုးမေးခွန်းများကို ထပ်ခါထပ်ခါဖြေနေရ','Digital Assist ကို ထူးခြား/ခက်ခဲကိစ္စသာ ထားပြီး ကျန်တာ Portal က ဖြေ — တန်းစီအချိန်နှင့် ဝန်ထမ်းဝန်ကို လျော့။']];
+E('fx').innerHTML=FX.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'}).join('');
+E('sec').innerHTML=[['🔗','QR အောက်တွင် Link စာလုံးကိုပါ ရေးပါ။'],['🧷','Sticker ကို Tamper-evident (ဖျက်လျှင်အရာကျန်) ဖြင့်ကပ်ပြီး နေ့စဉ်စစ်ပါ။'],['🛡','Guest Wi-Fi ကို Staff Network နှင့် ခွဲထား။'],['🚫','Portal တွင် NRC/Password/OTP မတောင်းပါနှင့်။'],['📣','Scam Alert ကို QR နှင့်အတူ ကောင်တာတိုင်းတွင် ပြပါ။']].map(function(r){return '<div class="pc"><div style="font-size:26px">'+r[0]+'</div><p>'+r[1]+'</p></div>'}).join('');
+go('p0');
+})();
+</script></body></html>
